@@ -1,0 +1,90 @@
+<!DOCTYPE HTML>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <title>Interaction: alert, prompt, confirm</title>
+        <style>
+            :not(pre) > code {
+                font-family: monospace, cursive;
+                font-size: 0.8rem;
+                background-color: #eee;
+                padding: 0.1rem 0.4rem;
+                border-radius: 5px;
+            }
+            
+            pre {
+                background-color: #eee;
+                padding: 0.7rem;
+                border-radius: 5px;
+            }
+        </style>
+    </head>
+    <body>
+
+        <div class="intro">
+            <h1>Interaction: alert, prompt, confirm</h1>
+            <p>As we’ll be using the browser as our demo environment, let’s see a couple of functions to interact with the user: <code>alert</code>, <code>prompt</code> and <code>confirm</code>.</p>
+        </div>
+        
+        
+        <div class="alert">
+            <h2>alert</h2>
+            <p><code>alert()</code> is a built-in JavaScript function that displays a small popup box with a message and an “OK” button. The script pauses execution until the user clicks “OK.”</p>
+            <pre>
+javascript
+
+        alert("Hello");
+            </pre>
+        </div>
+        
+        
+        <div  class="prompt">
+            <h2>prompt</h2>
+            <p><code>prompt()</code> is a built-in browser function that pops up a small dialog box asking the user to type something.</p>
+            <p>Think of it as the browser asking a question and waiting for an answer.</p>
+            <pre>
+javascript
+
+        let result = prompt(title, default);
+
+        prompt("Hello &lt;3 Kitty");
+        prompt("tic tac...", "...toe");
+
+        // type in dialog box
+        let name = prompt("What's my name?");
+        alert("Hello " + name);
+            </pre>
+            
+            
+            <script>
+                prompt("Hello <3 Kitty");
+                prompt("tic tac...", "...toe");
+                let name = prompt("What's my name?");
+                alert("Hello " + name);
+            </script>
+        </div>
+            
+        <div class="confirm">
+            <h2>confirm</h2>
+            <p><code>confirm()</code> shows a <b>pop-up box</b> with a question and two buttons: <b>OK</b> and <b>Cancel</b>.</p>
+            <p>It pauses your code until the user clicks one of the buttons.</p>
+            <pre>
+javascript
+
+        let answer = confirm("Do you like pizza?");
+        alert(answer);
+            </pre>
+            <script>
+                let answer = confirm("Do you like pizza?");
+                    
+                if (answer) {
+                    alert("Nice! 🍕");
+                } else {
+                    alert("No problem, more pizza for me 😄");
+                }
+                </script>
+        </div>
+        
+        
+    </body>
+</html>
