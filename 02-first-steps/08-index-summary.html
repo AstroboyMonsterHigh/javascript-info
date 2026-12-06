@@ -1,0 +1,33 @@
+<!DOCTYPE HTML>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <title>DataType Summary</title>
+        <style>
+            pre {
+                background-color: #eee;
+                width: 90%;
+            }
+        </style>
+    </head>
+    <body>
+        <h1>DataType Summary</h1>
+        <p>What is the output of the script?</p>
+        <pre><code>
+    let name = "Ilya";
+
+    alert( `hello ${1}` ); // ?
+
+    alert( `hello ${"name"}` ); // ?
+
+    alert( `hello ${name}` ); // ?
+        </code></pre>
+        <script>
+            let name = "Ilya";
+            
+            alert( `hello ${1}` );
+            alert( `hello ${"name"}` );
+            alert( `hello ${name}` );
+        </script>
+    </body>
+</html>

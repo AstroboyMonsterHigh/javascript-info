@@ -1,0 +1,177 @@
+<!DOCTYPE HTML>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <title>Data Types</title>
+        <!--
+        https://javascript.info/types
+        -->
+        <style>
+            :not(pre) > code {
+                background-color: #eee;
+                padding: .1rem .4rem;
+            }
+            
+            pre {
+                background-color: #eee;
+                max-width: 90%;
+                border-left: 2px black solid;
+            }
+        </style>
+    </head>
+    <body>
+        <section>
+            
+            <div class="name">
+                <h1>Data Types</h1>
+            <p>A value in JavaScript is always of a certain type. For example, a string or a number.</p>
+            <p>There are eight basic data types in JavaScript. Here, we’ll cover them in general and in the next chapters we’ll talk about each of them in detail.</p>
+            </div>
+            
+            
+            <div class="number">
+                <h1>Number</h1>
+            <p>The number type represents both integer and floating point numbers.</p>
+            <p>There are many operations for numbers, e.g. multiplication *, division /, addition +, subtraction -, and so on.</p>
+            <p>Besides regular numbers, there are so-called “special numeric values” which also belong to this data type: Infinity, -Infinity and NaN.</p>
+            <script>
+                alert(NaN+1);
+            </script>
+            <pre><code>
+        alert(NaN+1); // prints NaN to the screen
+            </code></pre>
+            
+            </div>
+            
+            <div class="bigInt">
+                <h1>BigInt</h1>
+            <p>In JavaScript, the “number” type cannot safely represent integer values larger than <code>(253-1)</code> (that’s <code>9007199254740991</code>), or less than <code>-(253-1)</code> for negatives.</p>
+            <p>To be really precise, the “number” type can store larger integers (up to <code>1.7976931348623157 * 10<sup>308</sup></code>), but outside of the safe integer range <code>±(253-1)</code> there’ll be a precision error, because not all digits fit into the fixed 64-bit storage. So an “approximate” value may be stored.</p>
+            <pre><code>
+        console.log(9007199254740991 + 1); // 9007199254740992
+        console.log(9007199254740991 + 2); // 9007199254740992
+            </code></pre>
+            <p>For most purposes <code>±(253-1)</code> range is quite enough, but sometimes we need the entire range of really big integers, e.g. for cryptography or microsecond-precision timestamps.</p>
+            <p><code>BigInt</code> type was recently added to the language to represent integers of arbitrary length. A <code>BigInt</code> value is created by appending n to the end of an integer:</p>
+            <pre><code>
+        // the "n" at the end means it's a BigInt
+        const bigInt = 1234567890123456789012345678901234567890n;
+            </code></pre>
+            </div>
+            
+            <div class="string">
+                <h1>String</h1>
+            <pre><code>
+        let str = "Hello";
+        let str2 = 'Single quotes are ok too';
+        let phrase = `can embed another ${str}`;
+            </code></pre>
+            <p>In JavaScript, there are 3 types of quotes.</p>
+            <ol>
+                <li>Double quotes: <code>"Hello"</code>.</li>
+                <li>Single quotes: <code>'Hello'</code>.</li>
+                <li>Backticks: <code>`Hello`</code>.</li>
+            </ol>
+            <p>Backticks are “extended functionality” quotes. They allow us to embed variables and expressions into a string by wrapping them in <code>${…}</code>, for example:</p>
+            <pre><code>
+        let name = "John";
+        
+        // embed a variable
+        alert( `Hello, ${name}!` ); // Hello, John!
+
+        // embed an expression
+        alert( `the result is ${1 + 2}` ); // the result is 3
+            </code></pre>
+            </div>
+            
+            <div class="boolean">
+                <h1>Boolean</h1>
+                <p>The boolean type has only two values: <code>true</code> and <code>false</code>.</p>
+                <p>This type is commonly used to store yes/no values: <code>true</code> means “yes, correct”, and <code>false</code> means “no, incorrect”.</p>
+                <p>For instance:</p>
+                <pre><code>
+    let earthIsRound = true;
+    let earthIsFlat = false;
+                </code></pre>
+            </div>
+             
+            <div class="null">
+                <h1>null</h1>
+                <p>In JavaScript, <code>null</code> is not a “reference to a non-existing object” or a “null pointer” like in some other languages. <code>null</code> is a primitive value that represents the intentional absence of any object value.</p>
+                <p>It’s just a special value which represents “nothing”, “empty” or “value unknown”.</p>
+                <pre><code>
+        let age = null;
+        let user = null;
+        
+        let cache = { name: "data" };
+        cache = null; // intentionally clearing it
+                </code></pre>
+            </div>
+           
+            <div class="undefined">
+                <h1>undefined</h1>
+                <p>The special value <code>undefined</code> also stands apart. It makes a type of its own, just like null.</p>
+                <p>The meaning of <code>undefined</code> is “value is not assigned”.</p>
+                <pre><code>
+        let age;
+
+        alert(age); // shows "undefined"
+        console.log(age); // shows "undefined"
+                </code></pre>
+                <p> Normally, one uses <code>null</code> to assign an “empty” or “unknown” value to a variable, while <code>undefined</code> is reserved as a default initial value for unassigned things.</p>
+            </div>
+            
+            <div class="typeof">
+                <h1>typeof</h1>
+                <p>The <code>typeof</code> operator returns the type of the operand. It’s useful when we want to process values of different types differently or just want to do a quick check.</p>
+                <p>A call to  <code>typeof x</code> returns a string with the type name:</p>
+                <pre><code>
+        typeof undefined // "undefined"
+
+        typeof 0 // "number"
+
+        typeof 10n // "bigint"
+
+        typeof true // "boolean"
+
+        typeof "foo" // "string"
+
+        typeof Symbol("id") // "symbol"
+
+        typeof Math // "object"  (1)
+
+        typeof null // "object"  (2)
+
+        typeof alert // "function"  (3)
+                </code></pre>
+            </div>
+            
+            <div class="summary">
+                
+                <h1>Summary</h1>
+                <p>There are 8 basic data types in JavaScript.</p>
+                <ul>
+                    <li>Seven primitive data types:</li>
+                    <ul>
+                        <li><code>number</code> for numbers of any kind: integer or floating-point, integers are limited by <code>±(253-1)</code>.</li>
+                        <li><code>bigint</code> for integer numbers of arbitrary length.</li>
+                        <li><code>string</code> for strings. A string may have zero or more characters, there’s no separate single-character type.</li>
+                        <li><code>boolean</code> for true/false.</li>
+                        <li><code>null</code> for unknown values – a standalone type that has a single value null.</li>
+                        <li><code>undefined</code> for unassigned values – a standalone type that has a single value undefined.</li> 
+                    </ul>
+                </ul>
+                <ul>
+                    <li>And one non-primitive data type:
+                    </li>
+                    <ul>
+                        <li><code>object</code> for more complex data structures.</li>
+                    </ul>
+                </ul>
+            </div>
+    
+        </section>
+
+        
+    </body>
+</html>
