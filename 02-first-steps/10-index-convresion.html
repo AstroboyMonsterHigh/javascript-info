@@ -1,0 +1,176 @@
+<!DOCTYPE HTML>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <title>Javascript : Conversion</title>
+        <!-- https://javascript.info/type-conversions -->
+        
+        <style>
+            div {
+                margin-bottom: 2rem;
+            }
+            
+            code {
+                background-color: #eee;
+                padding: 0.1rem 0.3rem;
+                border-radius: 2px;
+            }
+            
+            pre {
+                background-color: #eee;
+                padding: 0.5rem 0 0 0.5rem;
+                border-left: 2px black solid;
+            }
+
+        </style>
+        
+    </head>
+    <body>
+        
+        
+        <div class="intro">
+            <h1>Type Conversions</h1>
+            <p>Most of the time, operators and functions automatically convert the values given to them to the right type. There are also cases when we need to explicitly convert a value to the expected type.</p>
+            <p></p>
+        </div>
+        
+        
+        <div class="string">
+            <h2>String Conversion</h2>
+            <p>String conversion means turning a value (a number, boolean, array, object, etc.) into a <b>string</b>.</p>
+            <h3>The Main Ways to Convert</h3>
+            <ol>
+                <li>
+                    <p><code>String()</code> — the function</p>
+                    <pre>
+javascript
+
+        String(42);          // "42"
+        String(true);        // "true"
+        String(null);        // "null"
+        String(undefined);   // "undefined"
+        String([1, 2, 3]);   // "1,2,3"
+                    </pre>
+                </li>
+                <li>
+                    <p><code>.toString()</code> — the method</p>
+                    <pre>
+javascript
+
+        (42).toString();           // "42"
+        true.toString();           // "true"
+                    </pre>
+                </li>
+            </ol>
+            <p>For example, alert(value) does it to show the value.</p>
+            <pre>
+javascript
+
+        let value = true;
+        alert(typeof value); // boolean
+
+        value = String(value); // now value is a string "true"
+        alert(typeof value); // string
+            </pre>
+        </div>
+
+        
+        <div class="numeric">
+            <h2>Numeric Conversion</h2>
+            <p><code>Number(value)</code> converts a value to a number (or <code>NaN</code> if it can't).</p>
+            <p>We can use the <code>Number(value)</code> function to explicitly convert a value to a number:</p>
+            <pre>
+javascript
+
+        let str = "123";
+        alert(typeof str); // string
+
+        let num = Number(str); // becomes a number 123
+
+        alert(typeof num); // number
+            </pre>
+            <p>Explicit conversion is usually required when we read a value from a string-based source like a text form but expect a number to be entered.</p>
+            <p>If the string is not a valid number, the result of such a conversion is <code>NaN</code>. For instance:</p>
+            <pre>
+javascript
+
+        let age = Number("an arbitrary string instead of a number");
+
+        alert(age); // NaN, conversion failed
+            </pre>
+        </div>
+        
+
+        
+        
+        <div class="boolean">
+            <h2>Boolean Conversion</h2>
+            <p>A boolean is a data type with only two possible values: <code>true</code> or <code>false</code>. It's named after mathematician George Boole.</p>
+            <h3>The core rule</h3>
+            <p>When JavaScript needs a boolean, it asks one question: <i>is this value "<b>falsy</b>" or "<b>truthy</b>"?</i></p>
+            <ul>
+		    <li><b>Falsy</b> → becomes <code>false</code></li>
+		    <li><b>Truthy</b> → becomes <code>true</code></li>
+            </ul>
+            <p>Think of it like a light switch: every value in JavaScript is either <b>"on" (truthy)</b> or <b>"off" (falsy)</b>. When JavaScript checks a condition (like in an <code>if</code> statement), it flips the value into either <code>true</code> or <code>false</code>.</p>
+            <p><code>Boolean(value)</code> is the truthy/falsy test. If you're ever stuck, this is the fastest check.
+            <pre>
+javascript
+        
+        Boolean("0");   // true
+        Boolean(0);     // false
+        Boolean([]);    // true
+        
+        
+        Boolean([]);            // true
+        typeof [];              // "object"   ← arrays are objects → truthy
+
+        Boolean({});            // true
+        typeof {};              // "object"   ← objects → truthy
+
+        Boolean(null);          // false
+        typeof null;            // "object"   ⚠️ famous quirk — but null is still falsy
+
+        Boolean(undefined);     // false
+        typeof undefined;       // "undefined"
+
+        Boolean(NaN);           // false
+        typeof NaN;             // "number"   ⚠️ NaN's type is number, but it's falsy
+        
+        
+        const value = "0";
+        console.log(typeof value, Boolean(value));  // "string" true
+        
+        const value = [];
+        console.log(typeof value, Boolean(value));  // "object" true
+            </pre>
+
+</p>
+        </div>
+        <hr>
+        
+        <!--
+        
+        <div class="typeof">
+            <h2>Checking Types with <code>typeof</code></h2>
+            <p><code>typeof</code> returns a string naming the type. Here's the cheat sheet:</p>
+            <pre>
+javascript
+
+        typeof "hello"      // "string"
+        typeof 42           // "number"
+        typeof true         // "boolean"
+        typeof undefined    // "undefined"
+        typeof Symbol()     // "symbol"
+        typeof 10n          // "bigint"
+        typeof {}           // "object"
+        typeof function(){} // "function"
+        typeof null         // "object"  ← the famous bug!
+        typeof [1, 2, 3]    // "object"  ← arrays lie too
+            </pre>
+        </div>
+        
+        -->
+        
+    </body>
+</html>
